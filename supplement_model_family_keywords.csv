@@ -1,0 +1,12 @@
+﻿model_family,case_insensitive_regex
+GPT-4/5 family,gpt-?4|gpt-?5|\bo1\b|\bo3\b|\bo4-mini|chatgpt-?4
+GPT-3.5 / ChatGPT,gpt-?3|chatgpt
+Llama,llama
+BERT-family encoders,bert|roberta|sbert|minilm|mpnet
+Qwen,qwen|tongyi
+Gemini,gemini
+DeepSeek,deepseek
+Claude,claude
+Mistral,mistral|mixtral
+GLM / ChatGLM,glm
+FinGPT / FinLLM,fingpt|finllm|bloomberggpt|disc-fin

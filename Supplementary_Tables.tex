@@ -1,0 +1,105 @@
+\documentclass[utf8]{frontiers_suppmat}
+\usepackage{url,hyperref,microtype,booktabs,multirow,colortbl,xcolor,tabularx,float,amsmath}
+\usepackage[T1]{fontenc}
+\hypersetup{hidelinks}
+
+\begin{document}
+\onecolumn
+\firstpage{1}
+
+\title[Supplementary Material]{{\helveticaitalic{Supplementary Tables S11--S15 and Supplementary Material S17}}}
+
+\maketitle
+
+\noindent These materials supplement the article ``The measurement--governance gap in large language models for financial compliance: a PRISMA-informed systematic review''. They continue the numbering of Supplementary Material S1--S9. The PRISMA 2020 checklist (S16) is provided as a separate file.
+
+\bigskip
+
+\noindent\textbf{Supplementary Table S11.} Agreement of screening reviewers with the adjudicated decision.\par\smallskip
+{\centering\footnotesize
+\resizebox{\textwidth}{!}{\input{tabscreen.tex}}\par}
+
+\bigskip\bigskip
+
+\noindent\textbf{Supplementary Table S12.} RAG use by system architecture.\par\smallskip
+{\centering\footnotesize
+\input{tab2.tex}\par}
+
+\bigskip\bigskip
+
+\noindent\textbf{Supplementary Table S13.} $Q/D$ under alternative denominators, \% (quantifying / discussing studies).\par\smallskip
+{\centering\footnotesize
+\begin{tabular}{@{}lccc@{}}\toprule
+Dimension & All ($n=276$) & Implemented ($n=255$) & Empirical ($n=147$)\\\midrule
+Robustness & 33.9 (56/165) & 35.8 (54/151) & 39.0 (32/82)\\
+Hallucination & 21.8 (29/133) & 24.0 (29/121) & 30.5 (18/59)\\
+Auditability & 5.9 (9/152) & 6.7 (9/134) & 6.2 (4/65)\\
+Privacy & 4.0 (6/151) & 4.5 (6/133) & 6.2 (4/64)\\
+\bottomrule\end{tabular}\par}
+
+\bigskip\bigskip
+
+\noindent\textbf{Supplementary Table S14.} Five-layer auditable reference architecture (design proposal).\par\smallskip
+{\centering\footnotesize
+\centering\footnotesize
+\begin{tabular}{@{}p{3.1cm}p{5.6cm}p{8.1cm}@{}}\toprule
+Layer & Core responsibility & Minimum evidence / control\\\midrule
+1. Regulatory and policy knowledge & Ingest authoritative rules, supervisory guidance, internal policies, and effective dates & Source provenance, jurisdiction, version, effective interval, update timestamp, access rights\\
+2. Retrieval and evidence assembly & Retrieve applicable provisions and case-specific evidence & Retrieval precision/recall, source relevance, duplicate/conflict handling, missing-evidence detection\\
+3. Constrained reasoning & Generate a structured assessment from retrieved evidence and stated facts & Claim-to-evidence links, explicit assumptions, controlled output schema, abstention when evidence is insufficient\\
+4. Independent validation and policy controls & Check citations, temporal validity, policy constraints, and decision consistency & Rule checks, contradiction detection, version validation, regression and adversarial tests\\
+5. Human accountability and audit & Route material cases to qualified reviewers and preserve a decision record & Reviewer identity/role, override rationale, model/prompt/version, evidence snapshot, timestamps, escalation path\\
+\bottomrule\end{tabular}\par}
+
+\bigskip\bigskip
+
+\noindent\textbf{Supplementary Table S15.} Mapping of architecture layers to failure modes and evaluation dimensions (design proposal).\par\smallskip
+{\centering\footnotesize
+\centering\footnotesize
+\begin{tabular}{@{}p{3.1cm}p{5.0cm}p{4.2cm}p{4.5cm}@{}}\toprule
+Layer & Typical failure modes & Matrix dimensions tested & Evidence required\\\midrule
+1. Regulatory and policy knowledge & Outdated, wrong-jurisdiction, or non-authoritative sources; missing effective dates & Temporal validity; jurisdiction awareness; privacy and data governance & Provenance and version log; coverage audit against a source inventory\\
+2. Retrieval and evidence assembly & Irrelevant, superseded, or conflicting provision retrieved; missing evidence not detected & Evidence grounding; temporal validity; jurisdiction awareness & Retrieval precision/recall on expert-labelled queries; time-sliced and cross-jurisdiction tests\\
+3. Constrained reasoning & Misread exceptions; unsupported claims; overconfident answers; no abstention & Regulatory correctness; evidence grounding; abstention and calibration & Claim-level entailment checks; risk--coverage curve; expert-adjudicated cases\\
+4. Independent validation and policy controls & Invalid citation or outdated rule not caught; rule engine and LLM disagree & Robustness and security; temporal validity; regulatory correctness & Seeded-error tests; regression and adversarial suites (paraphrase, injection, source conflict)\\
+5. Human accountability and audit & Rubber-stamp review; missing audit record; no escalation & Auditability and reproducibility; human utility and accountability & Replay of frozen cases; override and escalation monitoring; reviewer agreement\\
+\bottomrule\end{tabular}\par}
+
+\clearpage
+\noindent\textbf{\large Supplementary Material S17. Extended evaluation and architecture proposals}\par\medskip
+\noindent The following passages give the detail behind the condensed proposals in the Discussion of the main text. They are design proposals that the review did not test.\par\medskip
+
+\subsection*{Composite score and operationalization of the evaluation matrix}
+General benchmarks are unlikely to be sufficient. A compliance evaluation should cover factual accuracy, regulatory correctness, evidence grounding (citation precision and recall), violation detection, hallucination (unsupported-claim rate), consistency (inter-run agreement), robustness (adversarial accuracy), and human utility (review-time reduction). A composite score can be written
+\begin{equation}
+C=\sum_{i}w_i m_i,\quad m=(A,R,E,V,1{-}U,K,B,L),\ \ \sum_i w_i=1,
+\label{eq:comp}
+\end{equation}
+where $A$ is factual accuracy, $R$ regulatory correctness, $E$ evidence grounding, $V$ violation-detection F1, $U$ the unsupported-claim rate, $K$ consistency, $B$ robustness, and $L$ human utility, each scaled to $[0,1]$, with weights $w_i$ set per application: for high-risk uses, $R$ and $E$ should outweigh linguistic quality. A weighted sum can mask a critical failure, so a minimum acceptable value per component should accompany any composite. The composite is a deliberately compact subset of the nine rows of the evaluation matrix of the main text. Its components map onto the rows as follows: $A$, $R$, and $V$ to regulatory correctness; $E$ and $1{-}U$ to evidence grounding; $K$ to auditability and reproducibility (replay consistency); $B$ to robustness and security; and $L$ to human utility and accountability. The remaining rows (temporal validity, jurisdiction awareness, abstention and calibration, privacy and data governance) are not additive and are reported as pass/fail gates alongside $C$, for the reason given below. the evaluation matrix of the main text lists candidate metrics and evaluation designs. Numerical acceptance thresholds should be set through risk assessment, legal obligations, task consequences, and stakeholder validation, and any target proposed in future work should be labelled a research target unless grounded in a binding standard. Because hallucination, auditability, and privacy are rarely quantified in the corpus, standardized metrics for them are a pressing need.
+
+\textbf{Operationalization.} Test sets should be built from expert-labelled cases stratified by rule type and jurisdiction, each tied to a frozen snapshot of the applicable rules and their effective dates; two qualified annotators should label independently and report their agreement before adjudication. Citation precision and recall are computed per claim (a cited passage counts as correct if it exists, is the version in force, and entails the claim). Temporal validity is the share of decisions that rest on the version in force on the decision date, measured with time-sliced cases that include amendments; jurisdictional correctness is the share of decisions that use sources applicable to the stated jurisdiction, tested with matched cases that differ only in jurisdiction; abstention is evaluated with a risk--coverage curve (error rate among answered cases as coverage varies) together with the rate of appropriate abstention on cases with insufficient evidence. A composite score suits monitoring one system, or comparing versions of it, under fixed weights; it should not be used to rank unlike systems unless every gated component passes its minimum. Weights and minimum values remain research targets until they are grounded in a binding standard or an institution-specific risk assessment. In a regulatory question-answering task, for instance, one would report the component scores and gate outcomes alongside the composite, together with the weights, the case set, and the rule-snapshot version.
+
+\subsection*{Evidence-grounded correctness}
+
+A compliance hallucination may invent a regulation, cite a nonexistent article, misread an exception, apply an outdated rule, or combine provisions incorrectly. Systems should therefore distinguish answer correctness from evidence-grounded correctness. For an evaluated decision $j$, define
+\begin{equation}
+G_j=\mathbf{1}[c_j]\cdot\mathbf{1}[e_j]\cdot\mathbf{1}[t_j]\cdot\mathbf{1}[l_j],
+\label{eq:valid}
+\end{equation}
+where $c_j$ indicates that the decision matches the expert label, $e_j$ that every cited provision exists and supports the stated conclusion, $t_j$ that the cited provision was in force on the decision date, and $l_j$ that it applies in the relevant jurisdiction. The system-level score is the mean $\bar G=N^{-1}\sum_{j=1}^{N}G_j$, reported together with the four component rates, so that a conclusion with any zero component counts as unreliable while the source of failure stays visible. The indicators are binary by construction; where partial credit matters, $e_j$ can be replaced by the fraction of material claims supported by valid citations. $G$ is a measure proposed here and was not used in the reviewed studies. Hallucination is quantitatively evaluated in only 29 studies (10.5\%), so evidence-grounding metrics and unsupported-claim benchmarks remain underdeveloped.
+
+
+\subsection*{Architecture: illustrative trace, positioning, and autonomy levels}
+
+\emph{Illustrative trace (hypothetical).} Consider the review of an anti-money-laundering alert narrative. Layer 1 holds the institution's suspicious-activity policy and the applicable reporting rules, each versioned with an effective date. For an alert on a series of cash deposits just below a reporting threshold, Layer 2 retrieves the clauses and rules in force on the transaction dates together with the case facts (account history, prior alerts), and flags a missing source-of-funds document rather than continuing silently. Layer 3 drafts a structured assessment that links each claim to a retrieved passage, states an assumption where evidence is incomplete, and abstains where it is insufficient. Layer 4 checks that every cited provision exists, was effective on the transaction dates, applies in the jurisdiction, and does not conflict with the deterministic threshold rule that raised the alert; a failed check returns the case to Layer 2 or to a reviewer. Layer 5 routes the case to an analyst qualified for suspicious-activity decisions (a Level 3 action, below, in which the analyst decides) and stores the model and prompt versions, retrieved passages, validation results, the analyst's decision, and any override rationale, so that an independent reviewer can reproduce the case.
+
+The layers are separable so that institutions can test them independently: a strong language model cannot compensate for retrieval that returns the wrong jurisdiction, and accurate retrieval cannot compensate for a reasoning stage that misreads an exception or a workflow that fails to retain the evidence snapshot used at decision time. The architecture is a synthesis proposed by this review and not a claim that the 276 studies implement these controls; we did not code the studies against the five layers, so the review makes no statement about how many of them instantiate each layer.
+
+\emph{Positioning.} The architecture does not claim new components, since retrieval, validation, human review, and audit logging are established practice. Its contribution is threefold: it specifies, from the oversight and measurement gaps observed in the corpus, which controls should be evidenced at each stage (Supplementary Table~S14); it ties each stage to the evaluation dimensions that would test it (Supplementary Table~S15); and it treats temporal and jurisdictional validity, abstention, and escalation as explicit controls rather than as implicit properties of retrieval or of a human-in-the-loop requirement. Institution-level documents such as SR~26-2 and the NIST generative-AI profile set expectations for model risk management as a whole; the architecture operates at the level of a single compliance workflow and complements, rather than replaces, existing responsibilities for first-line ownership, independent validation, and internal audit. The findings of the main text (adoption, measurement, oversight) are empirical; the layer specifications, the mapping, the evaluation matrix, and the trace are design proposals that this review did not test.
+
+The evidence does not justify concluding that one architecture is universally superior. RAG can make source material available at inference time, but retrieval can fail, sources can be obsolete or irrelevant, and generated claims can still overstate the evidence. Fine-tuning improves adaptation but can encode stale requirements. Agentic workflows decompose tasks and use tools but add orchestration, permission, and error-propagation risks, and multi-model pipelines can add cross-checking while making responsibility harder to attribute. Architecture should be selected and validated against a specific compliance task, not treated as a proxy for governance quality.
+
+For high-risk applications the paradigm is Human + AI + Evidence + Governance, with three levels: Level 1 (low-risk automation of classification, summarization, and extraction), Level 2 (assisted decision: the LLM supplies flags, evidence, and recommendations; humans approve), and Level 3 (high-risk decision: the LLM is limited to retrieval, analysis, and explanation; authorized personnel decide). Many current systems operate at Levels 1--2.
+
+
+\end{document}
